@@ -1,0 +1,34 @@
+
+name: Run Tests
+
+on:
+  workflow_dispatch:
+    inputs:
+      certifiedForIdp:
+        description: Environment
+        required: true
+        type: boolean
+
+      applePay:
+        required: true
+        type: boolean
+
+      googlePay:
+        required: true
+        type: boolean
+
+      samsungPay:
+        required: true
+        type: boolean
+
+jobs:
+  run-tests:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Display inputs
+        run: |
+          echo "certifiedForIdp: ${{ inputs.certifiedForIdp }}"
+          echo "applePay: ${{ inputs.applePay }}"
+          echo "googlePay: ${{ inputs.googlePay }}"
+          echo "samsungPay: ${{ inputs.samsungPay }}"
